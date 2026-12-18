@@ -16,8 +16,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
-    name: Validate
+  test:
+    name: Validate (Node ${{ matrix.node-version }})
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22.14.0', '26.15.1']
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -27,7 +31,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.14.0
+          node-version: ${{ matrix.node-version }}
           cache: npm
 
       - name: Install dependencies
@@ -44,3 +48,15 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+  validate:
+    name: Validate
+    needs: test
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require both Node.js jobs to pass
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: test "$RESULT" = success
