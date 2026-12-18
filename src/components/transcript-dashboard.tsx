@@ -36,9 +36,18 @@ export function transcriptDisplayText(transcript: Transcript | null, error: stri
   if (loading) return "Loading transcript...";
   if (error) return error;
   if (transcript?.status === "available") return `Available${transcript.language ? ` · ${transcript.language}` : ""}`;
-  if (transcript?.status === "unavailable") return transcript.reason === "no-captions"
-    ? "No captions are available for this video."
-    : "The transcript is currently unavailable.";
+  if (transcript?.status === "unavailable") {
+    if (transcript.reason === "no-captions") return "No captions are available for this video.";
+    if (transcript.diagnostic?.stage === "public-video") {
+      switch (transcript.diagnostic.errorCode) {
+        case "timeout": return "Loading public captions took too long. Try again.";
+        case "process-error": return "The server could not run yt-dlp. Check the server setup and try again.";
+        case "non-zero-exit": return "Could not load public captions. Check that the video is publicly accessible and try again.";
+        case "malformed-output": return "The public captions could not be read. Try another provider if available.";
+      }
+    }
+    return "The transcript is currently unavailable.";
+  }
   if (transcript?.status === "unsupported") return "This transcript provider is unsupported.";
   return null;
 }
