@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { access, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import { createClient } from "@libsql/client";
 import {
   SocialPublishError,
@@ -52,7 +52,7 @@ function deferred() {
   return { promise, resolve };
 }
 
-async function setup(t: test.TestContext) {
+async function setup(t: TestContext) {
   const stagingRoot = await mkdtemp(join(tmpdir(), "social-worker-"));
   t.after(() => rm(stagingRoot, { recursive: true, force: true }));
   await writeFile(join(stagingRoot, "clip.mp4"), "video-bytes");

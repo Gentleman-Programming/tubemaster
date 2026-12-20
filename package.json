@@ -4,7 +4,7 @@
   "license": "MIT",
   "private": true,
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.14.0"
   },
   "scripts": {
     "dev": "next dev --port 3102",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "22.14.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
