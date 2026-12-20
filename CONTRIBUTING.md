@@ -10,6 +10,8 @@ TubeMaster welcomes focused contributions that keep the CLI, MCP server, and API
 
 ## Local setup
 
+TubeMaster requires Node.js 22.14.0 or newer.
+
 ```bash
 npm install
 npm run dev
@@ -34,7 +36,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-GitHub Actions repeats these checks for pull requests and pushes targeting `feature-2` on Node.js 22.14.0 and 26.15.1. The `Validate` check succeeds only when both Node.js jobs pass. Its test step adds `--test-concurrency=1` because the SQLite-backed suite can contend when test files run in parallel. The workflow uses read-only repository permissions, does not require application credentials, and cancels superseded runs for the same ref. A failed step blocks the workflow and should be fixed before merging.
+GitHub Actions repeats these checks for pull requests and pushes targeting `feature-2` on Node.js 22.14.0 and 26.15.1. The `Validate` check succeeds only when both Node.js jobs pass. Each Node.js job runs tests with `--test-concurrency=1` because the SQLite-backed suite can contend when test files run in parallel. The workflow uses read-only repository permissions, does not require application credentials, and cancels superseded runs for the same ref. A failed step blocks the workflow and should be fixed before merging.
 
 During installation, npm may warn that `node-domexception` is deprecated. It arrives transitively through `@libsql/client`; the warning is upstream-owned, and this project intentionally does not suppress or override it.
 

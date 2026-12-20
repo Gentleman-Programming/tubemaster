@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import { createClient } from "@libsql/client";
 import type { SocialPostStatus } from "../../contracts";
 import { createSocialStorage, initializeSocialTables } from "../../storage";
@@ -13,7 +13,7 @@ const SECRET = "test-nextauth-secret-value";
 const START = Date.parse("2026-10-21T12:00:00.000Z");
 const VIDEO_SHA256 = createHash("sha256").update("video-bytes").digest("hex");
 
-async function setup(t: test.TestContext) {
+async function setup(t: TestContext) {
   const stagingRoot = await mkdtemp(join(tmpdir(), "social-queue-"));
   t.after(() => rm(stagingRoot, { recursive: true, force: true }));
   await writeFile(join(stagingRoot, "clip.mp4"), "video-bytes");

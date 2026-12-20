@@ -17,8 +17,10 @@ See [interface details](./interfaces.md) for exact commands and boundaries. Audi
 
 ## Prerequisites
 
-- Node.js `>=20.9.0` (required by Next.js 16.4.2)
+- Node.js `>=22.14.0`
 - npm (bundled with Node.js)
+
+If you use Node.js 20, switch to Node.js 22.14.0 or a newer supported release before installing dependencies. CI checks Node.js 22.14.0 and 26.15.1.
 
 ## 1) Google Cloud Console setup
 

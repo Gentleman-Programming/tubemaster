@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import { createClient } from "@libsql/client";
 import { createSocialStorage, initializeSocialTables } from "../../storage";
 import { startSocialWorker, type StartSocialWorkerOptions } from "../index";
@@ -11,7 +11,7 @@ import type { SocialWorkerDeps } from "../worker";
 
 const SECRET = "test-nextauth-secret-value";
 
-async function harness(t: test.TestContext, env: Record<string, string | undefined>) {
+async function harness(t: TestContext, env: Record<string, string | undefined>) {
   const stagingRoot = await mkdtemp(join(tmpdir(), "social-worker-index-"));
   t.after(() => rm(stagingRoot, { recursive: true, force: true }));
   const client = createClient({ url: ":memory:" });
